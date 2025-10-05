@@ -1,5 +1,5 @@
 // --- File: src/pages/Home.jsx ---
-import { Box, Typography, Button } from '@mui/material';
+import { Box, Typography, Button, Stack } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 
 export default function Home() {
@@ -47,9 +47,20 @@ export default function Home() {
         We provide a space to pause, reflect, and rebuild with professional guidance and compassion.
       </Typography>
 
-      <Button variant="contained" color="primary" size="large" onClick={() => navigate('/about')}>
-        Learn More
-      </Button>
+      {/* Button Row */}
+      <Stack direction="row" spacing={2}>
+        <Button variant="contained" color="primary" size="large" onClick={() => navigate('/about')}>
+          Learn More
+        </Button>
+        <Button
+          variant="outlined"
+          color="primary"
+          size="large"
+          onClick={() => navigate('/contact')}
+        >
+          Contact Us
+        </Button>
+      </Stack>
     </Box>
   );
 }
