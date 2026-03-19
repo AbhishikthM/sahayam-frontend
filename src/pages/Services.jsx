@@ -1,129 +1,194 @@
-// --- File: src/pages/Services.jsx ---
-import { Typography, Stack, Card, CardContent, Box } from '@mui/material';
+import { Typography, Stack, Box, Grid } from '@mui/material';
+import PsychologyIcon from '@mui/icons-material/Psychology';
+import HealthAndSafetyIcon from '@mui/icons-material/HealthAndSafety';
+import TransferWithinAStationIcon from '@mui/icons-material/TransferWithinAStation';
+import GroupsIcon from '@mui/icons-material/Groups';
+import LockIcon from '@mui/icons-material/Lock';
+
+const sections = [
+  {
+    title: 'Clinical Services',
+    icon: <PsychologyIcon sx={{ fontSize: 36 }} />,
+    color: '#3D7A6B',
+    image: '/images/clinical-services.png',
+    content: [
+      {
+        subtitle: 'Individual Counseling',
+        text: 'Designed to help you address your concerns, make better decisions, learn effective coping strategies, and improve your awareness of your thoughts, feelings, and actions. You may also examine beliefs and ways of thinking, reflect on behavioral patterns, and increase personal confidence.',
+      },
+      {
+        subtitle: 'Group Counseling',
+        text: 'A treatment modality for 4 or more individuals who meet on a predetermined basis, with 1 or more counselors, for the purpose of achieving mental health-related goals.',
+      },
+      {
+        subtitle: 'Psychological Assessment',
+        text: 'An effort to understand the individual in terms of both current functioning and functioning prior to the problem that brought them in. Assessments are conducted as needed and feedback is provided. Counseling is typically short-term (about 6–10 sessions); longer-term support is available when needed.',
+      },
+    ],
+  },
+  {
+    title: 'Crisis Intervention',
+    icon: <HealthAndSafetyIcon sx={{ fontSize: 36 }} />,
+    color: '#C4956A',
+    image: '/images/crisis-intervention.png',
+    content: [
+      {
+        subtitle: '',
+        text: 'Crisis Intervention is an intensive, short-term way to help people cope with and overcome serious personal crises. Sahayam is available to university staff and students to help them cope with any mental health crises that occur within the campus community.',
+      },
+      {
+        subtitle: '',
+        text: 'The counselor is primarily concerned about your safety and well-being — and may ask about thoughts of self-harm, daily functioning, and substance use. When necessary, your counselor may help arrange admission to an appropriate facility and stay in touch during your recovery.',
+      },
+    ],
+  },
+  {
+    title: 'Referrals to On-Campus or Off-Campus Services',
+    icon: <TransferWithinAStationIcon sx={{ fontSize: 36 }} />,
+    color: '#7BAAA8',
+    image: '/images/referrals.png',
+    content: [
+      {
+        subtitle: '',
+        text: 'Staff members at the Counseling Center are knowledgeable about resources available to students both on-campus and within the community. If we are not able to meet your needs, or if you would rather see someone outside of the Counseling Center, we can help by making an appropriate referral.',
+      },
+    ],
+  },
+  {
+    title: 'Training & Workshops',
+    icon: <GroupsIcon sx={{ fontSize: 36 }} />,
+    color: '#5A9E7C',
+    image: '/images/training-workshops.png',
+    content: [
+      {
+        subtitle: '',
+        text: 'Sahayam staff conduct training programs to increase awareness on preventing suicides and anti-ragging — one-hour modules presented to staff and students to help them recognize warning signs. Programs on stress management and preventing anxiety are also offered.',
+      },
+      {
+        subtitle: '',
+        text: 'If you would like us to conduct a workshop in your college or department, please contact us at sahayamou@gmail.com.',
+      },
+    ],
+  },
+  {
+    title: 'Confidentiality',
+    icon: <LockIcon sx={{ fontSize: 36 }} />,
+    color: '#6B7FA6',
+    image: '/images/confidentiality.png',
+    content: [
+      {
+        subtitle: '',
+        text: "The Counseling Center respects your right to confidentiality. Our records are open only to authorized Center staff and are not shared with any other university department. No information — including that you've made an appointment — is shared with anyone without your written consent.",
+      },
+      {
+        subtitle: 'Exceptions',
+        text: 'We are ethically obligated to act if you disclose an intent to harm yourself or someone else, or if there is current child abuse or neglect. Even under these circumstances, we share only the information necessary to keep you safe.',
+      },
+    ],
+  },
+];
 
 export default function Services() {
-  const sections = [
-    {
-      title: 'CLINICAL SERVICES',
-      image: '/images/clinical-services.png',
-      content: `Our clinical services typically involve individual, group or couples’ counseling, but can also involve psychological assessments.
-
-Individual Counseling: Individual counseling is designed to help you address your concerns, make better decisions, learn effective coping strategies, improve your personal skills and acquire a better awareness of your thoughts, feelings and actions. While in counseling, you may also examine beliefs and ways of thinking about the world, reflect on patterns of behavior, increase personal confidence, and become more aware of the needs of others.
-
-Group Counseling: A treatment modality for 4 or more individuals who meet on a predetermined basis, with 1 or more counselors, for the purpose of achieving mental health-related goals.
-
-Psychological Assessment: Psychological assessment and interpretation are an effort to understand the individual, in terms of both current functioning and functioning prior to the emergence of the particular problem that brought the individual in for assessment. Assessments are conducted as needed and you will be given feedback regarding the assessment.
-
-Typically, counseling is provided on a short term basis (about 6-10 sessions). If longer term counseling is needed, the counselor at Sahayam will discuss this with you and would help you as needed.`,
-    },
-    {
-      title: 'CRISIS INTERVENTION',
-      image: '/images/crisis-intervention.png',
-      content: `Crisis Intervention is an intensive, short-term way to help people cope with and overcome serious personal crises. Thus, we at Sahayam are available to the university staff and students to help them cope with any mental health crises that occur among the university population. The counselor is primarily concerned about your safety and well-being and that of people around you. For that reason, he/she may ask you questions about whether you're having any thoughts about harming yourself or someone else, about how well you are managing daily activities and about what kinds of alcohol, drugs and medications you may be taking.
-
-Sometimes crisis situations are so serious that treatment in a psychiatric hospital or some other 24 hour treatment facility is necessary to ensure your safety and stabilize your situation. If your counselor determines that you need such intensive types of care, he/she may help you arrange admission to an appropriate facility. If you go to such a treatment facility, your Counseling Center staff member may stay in touch with the facility to make sure that appropriate mental health services are available to you after you are discharged. After you are discharged, it is extremely important for you to attend any follow-up treatment sessions that your counselor arranges for you.`,
-    },
-    {
-      title: 'REFERRALS TO ON-CAMPUS OR OFF-CAMPUS SERVICES',
-      image: '/images/referrals.png',
-      content: `Staff members at the Counseling Center are knowledgeable about resources available to students both on-campus and within the community. If we are not able to meet your needs or if you just would rather see someone outside of the Counseling Center, we can help by making an appropriate referral.`,
-    },
-    {
-      title: 'TRAINING / WORKSHOPS',
-      image: '/images/training-workshops.png',
-      content: `Sahayam staff conduct training programs to increase awareness on preventing suicides and anti-ragging. These programs consist of one hour long modules presented to staff and students to help them recognize warning signs of suicide and work to prevent the same. In addition, anti-ragging programs for students about the ill-effects of ragging and reasons to fight against ragging are also conducted. Sahayam staff also conducts trainings on stress management and preventing anxiety. If you would like us to conduct a workshop in your college or department, please contact us at sahayamou@gmail.com.`,
-    },
-    {
-      title: 'CONFIDENTIALITY',
-      image: '/images/confidentiality.png',
-      content: `The Counseling Center respects your right to confidentiality. Although the Center maintains case files, our records are open only to authorized Center staff. They are not shared with other offices or departments of the University and they do not become part of any University record. No information, including the fact that you've made an appointment or sought services, is shared with anyone without your written consent.
-
-There are, however, a few exceptions to confidentiality: We are obligated to keep you safe and thus if you tell us about wanting to harm yourself or someone else and/or current child abuse (sexual, physical, or emotional) or neglect of a child, in these two situations, we are ethically obligated to take any necessary action to prevent harm from occurring. Thus, this can sometimes mean that confidentiality cannot be maintained under the above two circumstances. However, please note that even under these conditions, we only share information necessary to keep you safe and do not share other information about you.`,
-    },
-  ];
-
   return (
-    <Stack spacing={5}>
-      <Card>
-        <CardContent>
-          <Typography variant="h5" gutterBottom>
-            How to Receive Counseling Services
-          </Typography>
-          <Typography variant="body1" paragraph>
-            When you come in for a first appointment, you will be asked to complete a few minutes of paperwork, and then you will see a counselor, who will aid you with any immediate crisis and who will help you decide what you need in order to address yours problems/concerns.
-          </Typography>
-          <Typography variant="body1" paragraph>
-            The Counseling Center offers a full range of counseling services to all currently-admitted students, at no charge. These services include:
-          </Typography>
-        </CardContent>
-      </Card>
+    <Stack spacing={6}>
+      {/* Page Header */}
+      <Box
+        sx={{
+          borderRadius: 4,
+          background: 'linear-gradient(135deg, #E8F3F1 0%, #F7F4EE 100%)',
+          px: { xs: 3, md: 6 },
+          py: { xs: 5, md: 6 },
+        }}
+      >
+        <Typography variant="overline" color="primary" fontWeight={700} letterSpacing={2}>
+          What We Provide
+        </Typography>
+        <Typography variant="h3" gutterBottom sx={{ mt: 0.5 }}>
+          Our Services
+        </Typography>
+        <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 680, lineHeight: 1.8 }}>
+          When you come in for your first appointment, you'll complete a short intake form and meet a counselor
+          who will help you address any immediate needs and decide the best path forward. All services are{' '}
+          <strong>free of charge</strong> for currently admitted students.
+        </Typography>
+      </Box>
 
+      {/* Service cards */}
       {sections.map((section, index) => {
         const isEven = index % 2 === 0;
-
         return (
-          <Card
+          <Box
             key={section.title}
-            elevation={0}
             sx={{
-              borderLeft: isEven ? '5px solid #4DA1A9' : 'none',
-              borderRight: !isEven ? '5px solid #4DA1A9' : 'none',
-              bgcolor: 'background.paper',
-              px: 3,
-              py: 2,
+              display: 'flex',
+              flexDirection: { xs: 'column', md: isEven ? 'row' : 'row-reverse' },
+              gap: { xs: 3, md: 5 },
+              alignItems: 'flex-start',
             }}
           >
-            <CardContent>
+            {/* Image column */}
             <Box
+              sx={{
+                flexShrink: 0,
+                width: { xs: '100%', md: 220 },
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                gap: 2,
+              }}
+            >
+              <Box
                 sx={{
-                    display: 'flex',
-                    flexDirection: isEven ? 'row' : 'row-reverse',
-                    alignItems: 'center',           // vertically center image & text
-                    justifyContent: 'space-between',
-                    gap: 3,
-                    flexWrap: { xs: 'wrap', md: 'nowrap' },
+                  width: 72, height: 72, borderRadius: 3,
+                  bgcolor: `${section.color}18`,
+                  color: section.color,
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  flexShrink: 0,
                 }}
-                >
-                {/* Image — 25% width */}
-                <Box
-                    component="img"
-                    src={section.image}
-                    alt={section.title}
-                    sx={{
-                    flexBasis: { xs: '100%', md: '25%' },
-                    maxWidth: { xs: '100%', md: '25%' },
-                    height: { xs: 'auto', md: '80%' }, // makes it slightly smaller than full card height
-                    objectFit: 'contain',               // shows full image
-                    objectPosition: 'center',           // centers inside box
-                    borderRadius: 2,
-                    p: 1,
-                    alignSelf: 'center',                // ensures the image aligns to center even if text grows
-                    }}
-                />
+              >
+                {section.icon}
+              </Box>
+              <Box
+                component="img"
+                src={section.image}
+                alt={section.title}
+                sx={{
+                  width: '100%',
+                  maxWidth: 200,
+                  height: 160,
+                  objectFit: 'contain',
+                  borderRadius: 3,
+                  display: { xs: 'none', md: 'block' },
+                }}
+              />
+            </Box>
 
-                {/* Text — 75% width */}
-                <Box
-                    sx={{
-                    flexBasis: { xs: '100%', md: '75%' },
-                    maxWidth: { xs: '100%', md: '75%' },
-                    textAlign:  'left',
-                    alignSelf: 'center',                // vertically centers text with image
-                    }}
-                >
-                    <Typography variant="h5" gutterBottom>
-                    {section.title}
-                    </Typography>
-                    {section.content.split('\\n').map((para, i) => (
-                    <Typography sx={{ whiteSpace: 'pre-line' }}>
-                    {section.content}
-                  </Typography>
-                  
-                    ))}
-                </Box>
-                </Box>
-
-            </CardContent>
-          </Card>
+            {/* Text column */}
+            <Box sx={{ flex: 1, bgcolor: 'background.paper', borderRadius: 3, boxShadow: 2, overflow: 'hidden' }}>
+              {/* Colored header bar */}
+              <Box sx={{ bgcolor: section.color, px: 3, py: 2 }}>
+                <Typography variant="h5" fontWeight={700} sx={{ color: '#fff' }}>
+                  {section.title}
+                </Typography>
+              </Box>
+              <Box sx={{ p: 3 }}>
+                <Stack spacing={2}>
+                  {section.content.map((block, i) => (
+                    <Box key={i}>
+                      {block.subtitle && (
+                        <Typography variant="subtitle1" fontWeight={700} color="primary" gutterBottom>
+                          {block.subtitle}
+                        </Typography>
+                      )}
+                      <Typography variant="body1" color="text.secondary" sx={{ lineHeight: 1.8 }}>
+                        {block.text}
+                      </Typography>
+                    </Box>
+                  ))}
+                </Stack>
+              </Box>
+            </Box>
+          </Box>
         );
       })}
     </Stack>
